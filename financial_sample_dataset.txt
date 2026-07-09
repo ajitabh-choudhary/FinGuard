@@ -1,0 +1,55 @@
+# =====================================================================
+# FINGUARD MOCK FINANCIAL TRANSACTION LOGS
+# =====================================================================
+# Format:
+# TxID | Sender | Receiver | Amount | Timestamp | Type
+#
+# Columns:
+# 1. TxID: Unique transaction reference (e.g. TX1001)
+# 2. Sender: Originating Account ID (e.g. ACC_1001)
+# 3. Receiver: Destination Account ID (e.g. ACC_2002)
+# 4. Amount: Float value representing amount in USD
+# 5. Timestamp: ISO 8601 Date and Time format (e.g. YYYY-MM-DDTHH:MM:SS)
+# 6. Type: Transfer, Cash-Out, Deposit, Payment, Cash-In
+#
+# Comments starting with '#' and empty lines are ignored by the parser.
+
+# --- SECTION 1: NORMAL TRANSACTIONS ---
+TX5001 | ACC_1001 | ACC_1002 | 150.00 | 2026-07-09T08:30:00 | Payment
+TX5002 | ACC_1002 | ACC_1003 | 75.50 | 2026-07-09T09:00:00 | Payment
+TX5003 | ACC_1004 | ACC_1005 | 1200.00 | 2026-07-09T09:15:22 | Transfer
+TX5004 | ACC_1005 | CASH_DESK | 1100.00 | 2026-07-09T09:45:00 | Cash-Out
+TX5005 | CASH_DESK | ACC_1006 | 5000.00 | 2026-07-09T10:00:10 | Deposit
+TX5006 | ACC_1006 | ACC_1007 | 450.00 | 2026-07-09T11:12:00 | Payment
+TX5007 | ACC_1007 | ACC_1001 | 250.00 | 2026-07-09T12:05:45 | Transfer
+TX5008 | ACC_1008 | ACC_1009 | 890.00 | 2026-07-09T12:30:00 | Payment
+TX5009 | ACC_1009 | CASH_DESK | 850.00 | 2026-07-09T12:45:00 | Cash-Out
+
+# --- SECTION 2: SUSPICIOUS ANOMALIES ---
+
+# 2a. High-Value Suspicious Transactions (Exceeds $10,000 threshold)
+TX6001 | ACC_2001 | ACC_2002 | 15000.00 | 2026-07-09T13:00:00 | Transfer
+TX6002 | ACC_2003 | ACC_2004 | 45000.00 | 2026-07-09T13:20:00 | Transfer
+TX6003 | ACC_2004 | CASH_DESK | 43000.00 | 2026-07-09T13:40:00 | Cash-Out
+
+# 2b. Velocity / Card-Drain Attack (Account ACC_3001 executing 4 transfers in under 5 minutes)
+TX7001 | ACC_3001 | ACC_9999 | 500.00 | 2026-07-09T15:00:00 | Transfer
+TX7002 | ACC_3001 | ACC_9998 | 650.00 | 2026-07-09T15:01:15 | Transfer
+TX7003 | ACC_3001 | ACC_9997 | 700.00 | 2026-07-09T15:02:30 | Transfer
+TX7004 | ACC_3001 | ACC_9996 | 550.00 | 2026-07-09T15:03:45 | Transfer
+
+# 2c. Circular Money Laundering / Layering Loop (ACC_4001 -> ACC_4002 -> ACC_4003 -> ACC_4001)
+# Notice how the money transfers sequentially to hide origins, forming a cycle of flow.
+TX8001 | ACC_4001 | ACC_4002 | 9000.00 | 2026-07-09T16:00:00 | Transfer
+TX8002 | ACC_4002 | ACC_4003 | 8950.00 | 2026-07-09T16:15:00 | Transfer
+TX8003 | ACC_4003 | ACC_4001 | 8900.00 | 2026-07-09T16:30:00 | Transfer
+
+# 2d. Second Loop (Smaller amounts: ACC_4004 -> ACC_4005 -> ACC_4004)
+TX8004 | ACC_4004 | ACC_4005 | 2500.00 | 2026-07-09T17:00:00 | Transfer
+TX8005 | ACC_4005 | ACC_4004 | 2480.00 | 2026-07-09T17:10:00 | Transfer
+
+# --- SECTION 3: EXTRA MISCELLANEOUS TRANSACTIONS ---
+TX9001 | ACC_1010 | ACC_1001 | 350.00 | 2026-07-09T18:00:00 | Payment
+TX9002 | ACC_1001 | ACC_1011 | 90.00 | 2026-07-09T18:15:00 | Payment
+TX9003 | ACC_1012 | ACC_1013 | 420.00 | 2026-07-09T19:00:00 | Transfer
+TX9004 | ACC_1013 | CASH_DESK | 400.00 | 2026-07-09T19:30:00 | Cash-Out
